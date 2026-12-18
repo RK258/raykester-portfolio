@@ -27,6 +27,12 @@ interface CertificationItem {
   readonly credentialUrl?: string;
 }
 
+interface EducationItem {
+  readonly degree: string;
+  readonly institution: string;
+  readonly graduated: string;
+}
+
 interface TechStackCategory {
   readonly id: string;
   readonly name: string;
@@ -53,21 +59,42 @@ const CERTIFICATIONS: readonly CertificationItem[] = [
   },
 ];
 
+const EDUCATION: readonly EducationItem[] = [
+  {
+    degree: 'Bachelor of Science in Computer Engineering',
+    institution: 'STI College Lipa',
+    graduated: 'July 2025',
+  },
+];
+
 const TECH_STACK_CATEGORIES: readonly TechStackCategory[] = [
   {
     id: 'about-stack-languages',
-    name: 'Languages & web technologies',
+    name: 'Languages & web',
     skills: ['C#', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'SQL'],
   },
   {
     id: 'about-stack-frameworks',
-    name: 'Platforms, frameworks & libraries',
-    skills: ['.NET', 'ASP.NET Core', 'Blazor WebAssembly', 'Angular', 'MudBlazor', 'Tailwind CSS'],
+    name: 'Frameworks & libraries',
+    skills: [
+      '.NET',
+      'ASP.NET Core',
+      'Blazor WebAssembly',
+      'Angular',
+      'MudBlazor',
+      'EF Core',
+      'Tailwind CSS',
+    ],
+  },
+  {
+    id: 'about-stack-security',
+    name: 'Security & testing',
+    skills: ['OWASP Top 10', 'SonarQube', 'OWASP ZAP'],
   },
   {
     id: 'about-stack-databases-tools',
-    name: 'Databases & development tools',
-    skills: ['SQL Server', 'Git', 'GitHub', 'Postman', 'Visual Studio'],
+    name: 'Databases & tools',
+    skills: ['SQL Server', 'MySQL', 'SSMS', 'Git', 'GitHub', 'Visual Studio', 'VS Code', 'Figma'],
   },
 ];
 
@@ -95,6 +122,7 @@ export class Home {
 
   protected readonly site = SITE_CONFIG;
   protected readonly certifications = CERTIFICATIONS;
+  protected readonly education = EDUCATION;
   protected readonly techStack = TECH_STACK_CATEGORIES;
   protected readonly workExperience = WORK_EXPERIENCE;
   protected readonly projects = PORTFOLIO_PROJECTS;
