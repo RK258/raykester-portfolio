@@ -1,3 +1,734 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* ==========================================================================
+   Editorial Technical Minimal + Modern SaaS Clean Design Tokens
+   - Slate Navy + Cobalt Blue palette across Light, Dark, and System themes
+   - System serif, sans-serif, and monospace stacks (zero external requests)
+   - WCAG 2.2 AA contrast (>= 4.5:1 text, >= 3:1 UI/focus) & Forced Colors
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw Light Palette (Crisp Architectural Slate + Deep Navy Ink + Cobalt Blue Accent) */
+  --raw-canvas-light: #f8fafc;
+  --raw-surface-light: #ffffff;
+  --raw-surface-subtle-light: #f1f5f9;
+  --raw-ink-light: #0f172a;
+  --raw-ink-secondary-light: #334155;
+  --raw-ink-muted-light: #475569;
+  --raw-border-light: #cbd5e1;
+  --raw-border-strong-light: #64748b;
+  --raw-accent-light: #1d4ed8;
+  --raw-accent-hover-light: #1e40af;
+  --raw-accent-subtle-light: #eff6ff;
+  --raw-selection-bg-light: rgb(29 78 216 / 0.18);
+  --raw-accent-ink-light: #ffffff;
+  --raw-focus-light: #1d4ed8;
+  --raw-hero-glow-light: rgb(37 99 235 / 0.06);
+  --raw-illus-stroke-light: #0f172a;
+  --raw-illus-surface-light: #ffffff;
+  --raw-illus-panel-dark-light: #0f172a;
+  --raw-illus-screen-primary-light: #2563eb;
+  --raw-illus-screen-secondary-light: #dbeafe;
+  --raw-illus-code-accent-light: #60a5fa;
+  --raw-illus-code-highlight-light: #93c5fd;
+  --raw-illus-muted-light: #94a3b8;
+
+  /* Raw Dark Palette (Deep Slate Navy + Crisp Off-White + Luminous Cobalt Blue) */
+  --raw-canvas-dark: #0a101d;
+  --raw-surface-dark: #111a2e;
+  --raw-surface-subtle-dark: #17233d;
+  --raw-ink-dark: #f1f5f9;
+  --raw-ink-secondary-dark: #cbd5e1;
+  --raw-ink-muted-dark: #94a3b8;
+  --raw-border-dark: #24324d;
+  --raw-border-strong-dark: #64748b;
+  --raw-accent-dark: #60a5fa;
+  --raw-accent-hover-dark: #93c5fd;
+  --raw-accent-subtle-dark: #13264a;
+  --raw-selection-bg-dark: rgb(96 165 250 / 0.28);
+  --raw-accent-ink-dark: #071329;
+  --raw-focus-dark: #93c5fd;
+  --raw-hero-glow-dark: rgb(59 130 246 / 0.09);
+  --raw-illus-stroke-dark: #cbd5e1;
+  --raw-illus-surface-dark: #111a2e;
+  --raw-illus-panel-dark-dark: #070d19;
+  --raw-illus-screen-primary-dark: #1e3a8a;
+  --raw-illus-screen-secondary-dark: #172554;
+  --raw-illus-code-accent-dark: #60a5fa;
+  --raw-illus-code-highlight-dark: #93c5fd;
+  --raw-illus-muted-dark: #64748b;
+
+  /* Fallback tokens (for browsers without light-dark() support) */
+  --app-canvas: var(--raw-canvas-light);
+  --app-surface: var(--raw-surface-light);
+  --app-surface-subtle: var(--raw-surface-subtle-light);
+  --app-ink: var(--raw-ink-light);
+  --app-ink-secondary: var(--raw-ink-secondary-light);
+  --app-ink-muted: var(--raw-ink-muted-light);
+  --app-border: var(--raw-border-light);
+  --app-border-strong: var(--raw-border-strong-light);
+  --app-accent: var(--raw-accent-light);
+  --app-accent-hover: var(--raw-accent-hover-light);
+  --app-accent-subtle: var(--raw-accent-subtle-light);
+  --app-selection-bg: var(--raw-selection-bg-light);
+  --app-accent-ink: var(--raw-accent-ink-light);
+  --app-focus: var(--raw-focus-light);
+  --app-hero-glow: var(--raw-hero-glow-light);
+  --app-illus-stroke: var(--raw-illus-stroke-light);
+  --app-illus-surface: var(--raw-illus-surface-light);
+  --app-illus-panel-dark: var(--raw-illus-panel-dark-light);
+  --app-illus-screen-primary: var(--raw-illus-screen-primary-light);
+  --app-illus-screen-secondary: var(--raw-illus-screen-secondary-light);
+  --app-illus-code-accent: var(--raw-illus-code-accent-light);
+  --app-illus-code-highlight: var(--raw-illus-code-highlight-light);
+  --app-illus-muted: var(--raw-illus-muted-light);
+
+  /* Typography Stacks (System Serif, Sans-Serif, Monospace) */
+  --app-font-display:
+    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, Cambria,
+    'Times New Roman', serif;
+  --app-font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --app-font-mono:
+    ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+
+  /* Fluid Type Scale (rem-based, max <= 2.5x min for WCAG 200% zoom compliance) */
+  --app-text-display: clamp(2.75rem, 1.5rem + 4.4vw, 5.75rem);
+  --app-text-h2: clamp(1.75rem, 1.25rem + 1.65vw, 2.875rem);
+  --app-text-h3: clamp(1.1875rem, 1.05rem + 0.45vw, 1.5rem);
+  --app-text-body: clamp(0.9375rem, 0.9rem + 0.16vw, 1.0625rem);
+  --app-text-lead: clamp(1.0625rem, 0.96rem + 0.35vw, 1.3125rem);
+
+  /* Layout & Radius Tokens */
+  --app-header-height: 4rem; /* 64px static top header */
+  --app-container-max: 75rem; /* 1200px unified centered cap for main sections */
+  --app-prose-max: min(62ch, 42rem);
+  --app-radius-sm: 0.375rem; /* 6px */
+  --app-radius-md: 0.5rem; /* 8px */
+  --app-radius-lg: 0.75rem; /* 12px */
+}
+
+/* System Dark Fallback */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --app-canvas: var(--raw-canvas-dark);
+    --app-surface: var(--raw-surface-dark);
+    --app-surface-subtle: var(--raw-surface-subtle-dark);
+    --app-ink: var(--raw-ink-dark);
+    --app-ink-secondary: var(--raw-ink-secondary-dark);
+    --app-ink-muted: var(--raw-ink-muted-dark);
+    --app-border: var(--raw-border-dark);
+    --app-border-strong: var(--raw-border-strong-dark);
+    --app-accent: var(--raw-accent-dark);
+    --app-accent-hover: var(--raw-accent-hover-dark);
+    --app-accent-subtle: var(--raw-accent-subtle-dark);
+    --app-selection-bg: var(--raw-selection-bg-dark);
+    --app-accent-ink: var(--raw-accent-ink-dark);
+    --app-focus: var(--raw-focus-dark);
+    --app-hero-glow: var(--raw-hero-glow-dark);
+    --app-illus-stroke: var(--raw-illus-stroke-dark);
+    --app-illus-surface: var(--raw-illus-surface-dark);
+    --app-illus-panel-dark: var(--raw-illus-panel-dark-dark);
+    --app-illus-screen-primary: var(--raw-illus-screen-primary-dark);
+    --app-illus-screen-secondary: var(--raw-illus-screen-secondary-dark);
+    --app-illus-code-accent: var(--raw-illus-code-accent-dark);
+    --app-illus-code-highlight: var(--raw-illus-code-highlight-dark);
+    --app-illus-muted: var(--raw-illus-muted-dark);
+  }
+}
+
+/* Explicit Overrides synced with <meta name="color-scheme"> and data-theme */
+:root[data-theme='dark'],
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+  --app-canvas: var(--raw-canvas-dark);
+  --app-surface: var(--raw-surface-dark);
+  --app-surface-subtle: var(--raw-surface-subtle-dark);
+  --app-ink: var(--raw-ink-dark);
+  --app-ink-secondary: var(--raw-ink-secondary-dark);
+  --app-ink-muted: var(--raw-ink-muted-dark);
+  --app-border: var(--raw-border-dark);
+  --app-border-strong: var(--raw-border-strong-dark);
+  --app-accent: var(--raw-accent-dark);
+  --app-accent-hover: var(--raw-accent-hover-dark);
+  --app-accent-subtle: var(--raw-accent-subtle-dark);
+  --app-selection-bg: var(--raw-selection-bg-dark);
+  --app-accent-ink: var(--raw-accent-ink-dark);
+  --app-focus: var(--raw-focus-dark);
+  --app-hero-glow: var(--raw-hero-glow-dark);
+  --app-illus-stroke: var(--raw-illus-stroke-dark);
+  --app-illus-surface: var(--raw-illus-surface-dark);
+  --app-illus-panel-dark: var(--raw-illus-panel-dark-dark);
+  --app-illus-screen-primary: var(--raw-illus-screen-primary-dark);
+  --app-illus-screen-secondary: var(--raw-illus-screen-secondary-dark);
+  --app-illus-code-accent: var(--raw-illus-code-accent-dark);
+  --app-illus-code-highlight: var(--raw-illus-code-highlight-dark);
+  --app-illus-muted: var(--raw-illus-muted-dark);
+}
+
+:root[data-theme='light'],
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+  --app-canvas: var(--raw-canvas-light);
+  --app-surface: var(--raw-surface-light);
+  --app-surface-subtle: var(--raw-surface-subtle-light);
+  --app-ink: var(--raw-ink-light);
+  --app-ink-secondary: var(--raw-ink-secondary-light);
+  --app-ink-muted: var(--raw-ink-muted-light);
+  --app-border: var(--raw-border-light);
+  --app-border-strong: var(--raw-border-strong-light);
+  --app-accent: var(--raw-accent-light);
+  --app-accent-hover: var(--raw-accent-hover-light);
+  --app-accent-subtle: var(--raw-accent-subtle-light);
+  --app-selection-bg: var(--raw-selection-bg-light);
+  --app-accent-ink: var(--raw-accent-ink-light);
+  --app-focus: var(--raw-focus-light);
+  --app-hero-glow: var(--raw-hero-glow-light);
+  --app-illus-stroke: var(--raw-illus-stroke-light);
+  --app-illus-surface: var(--raw-illus-surface-light);
+  --app-illus-panel-dark: var(--raw-illus-panel-dark-light);
+  --app-illus-screen-primary: var(--raw-illus-screen-primary-light);
+  --app-illus-screen-secondary: var(--raw-illus-screen-secondary-light);
+  --app-illus-code-accent: var(--raw-illus-code-accent-light);
+  --app-illus-code-highlight: var(--raw-illus-code-highlight-light);
+  --app-illus-muted: var(--raw-illus-muted-light);
+}
+
+/* Modern light-dark() token binding (Baseline Widely Available) */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --app-canvas: light-dark(var(--raw-canvas-light), var(--raw-canvas-dark));
+    --app-surface: light-dark(var(--raw-surface-light), var(--raw-surface-dark));
+    --app-surface-subtle: light-dark(
+      var(--raw-surface-subtle-light),
+      var(--raw-surface-subtle-dark)
+    );
+    --app-ink: light-dark(var(--raw-ink-light), var(--raw-ink-dark));
+    --app-ink-secondary: light-dark(
+      var(--raw-ink-secondary-light),
+      var(--raw-ink-secondary-dark)
+    );
+    --app-ink-muted: light-dark(var(--raw-ink-muted-light), var(--raw-ink-muted-dark));
+    --app-border: light-dark(var(--raw-border-light), var(--raw-border-dark));
+    --app-border-strong: light-dark(
+      var(--raw-border-strong-light),
+      var(--raw-border-strong-dark)
+    );
+    --app-accent: light-dark(var(--raw-accent-light), var(--raw-accent-dark));
+    --app-accent-hover: light-dark(
+      var(--raw-accent-hover-light),
+      var(--raw-accent-hover-dark)
+    );
+    --app-accent-subtle: light-dark(
+      var(--raw-accent-subtle-light),
+      var(--raw-accent-subtle-dark)
+    );
+    --app-selection-bg: light-dark(
+      var(--raw-selection-bg-light),
+      var(--raw-selection-bg-dark)
+    );
+    --app-accent-ink: light-dark(var(--raw-accent-ink-light), var(--raw-accent-ink-dark));
+    --app-focus: light-dark(var(--raw-focus-light), var(--raw-focus-dark));
+    --app-hero-glow: light-dark(var(--raw-hero-glow-light), var(--raw-hero-glow-dark));
+    --app-illus-stroke: light-dark(
+      var(--raw-illus-stroke-light),
+      var(--raw-illus-stroke-dark)
+    );
+    --app-illus-surface: light-dark(
+      var(--raw-illus-surface-light),
+      var(--raw-illus-surface-dark)
+    );
+    --app-illus-panel-dark: light-dark(
+      var(--raw-illus-panel-dark-light),
+      var(--raw-illus-panel-dark-dark)
+    );
+    --app-illus-screen-primary: light-dark(
+      var(--raw-illus-screen-primary-light),
+      var(--raw-illus-screen-primary-dark)
+    );
+    --app-illus-screen-secondary: light-dark(
+      var(--raw-illus-screen-secondary-light),
+      var(--raw-illus-screen-secondary-dark)
+    );
+    --app-illus-code-accent: light-dark(
+      var(--raw-illus-code-accent-light),
+      var(--raw-illus-code-accent-dark)
+    );
+    --app-illus-code-highlight: light-dark(
+      var(--raw-illus-code-highlight-light),
+      var(--raw-illus-code-highlight-dark)
+    );
+    --app-illus-muted: light-dark(
+      var(--raw-illus-muted-light),
+      var(--raw-illus-muted-dark)
+    );
+  }
+}
+
+/* Tailwind CSS v4 @theme inline mappings */
+@theme inline {
+  --color-canvas: var(--app-canvas);
+  --color-surface: var(--app-surface);
+  --color-surface-subtle: var(--app-surface-subtle);
+  --color-ink: var(--app-ink);
+  --color-ink-secondary: var(--app-ink-secondary);
+  --color-ink-muted: var(--app-ink-muted);
+  --color-line: var(--app-border);
+  --color-line-strong: var(--app-border-strong);
+  --color-accent: var(--app-accent);
+  --color-accent-hover: var(--app-accent-hover);
+  --color-accent-subtle: var(--app-accent-subtle);
+  --color-accent-ink: var(--app-accent-ink);
+
+  --font-display: var(--app-font-display);
+  --font-sans: var(--app-font-sans);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: var(--app-radius-sm);
+  --radius-md: var(--app-radius-md);
+  --radius-lg: var(--app-radius-lg);
+}
+
+/* ==========================================================================
+   Base Document Styles & Accessibility Foundations
+   ========================================================================== */
+
+@layer base {
+  html {
+    accent-color: var(--app-accent);
+    background-color: var(--app-canvas);
+    color: var(--app-ink);
+    font-family: var(--app-font-sans);
+    line-height: 1.6;
+    text-align: start;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100svh;
+    background-color: var(--app-canvas);
+    color: var(--app-ink);
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--app-ink);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-family: var(--app-font-display);
+    font-size: var(--app-text-display);
+    font-weight: 600;
+    line-height: 1.36;
+    letter-spacing: -0.028em;
+  }
+
+  h2 {
+    font-family: var(--app-font-display);
+    font-size: var(--app-text-h2);
+    font-weight: 600;
+    line-height: 1.36;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-family: var(--app-font-sans);
+    font-size: var(--app-text-h3);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* High-contrast focus ring (WCAG 2.4.7 & 1.4.11) */
+  :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--app-focus);
+    outline-offset: 3px;
+  }
+
+  main[tabindex='-1']:focus,
+  section[id][tabindex='-1']:focus {
+    outline: none;
+  }
+
+  main[tabindex='-1']:focus-visible,
+  section[id][tabindex='-1']:focus-visible {
+    outline: none;
+    box-shadow: inset 3px 0 0 var(--app-focus);
+  }
+
+  ::selection {
+    background-color: var(--app-selection-bg);
+    color: var(--app-ink);
+  }
+
+  .btn-primary::selection,
+  .btn-primary *::selection {
+    background-color: var(--app-accent-ink);
+    color: var(--app-accent);
+  }
+}
+
+/* ==========================================================================
+   Shared Layout & Interactive Utilities (Native HTML First)
+   ========================================================================== */
+
+.layout-full {
+  inline-size: 100%;
+  padding-inline: clamp(1rem, 3.5vw, 4rem);
+}
+
+.layout-container {
+  inline-size: 100%;
+  max-inline-size: var(--app-container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+.hero-viewport {
+  min-block-size: calc(100svh - var(--app-header-height));
+  background-image: radial-gradient(
+    ellipse 70% 55% at 72% 45%,
+    var(--app-hero-glow) 0%,
+    transparent 70%
+  );
+}
+
+/* Defer layout/paint for below-the-fold sections with intrinsic size reserve */
+.deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 960px;
+}
+
+.eyebrow-label {
+  font-family: var(--app-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--app-accent);
+}
+
+.prose-measure {
+  max-inline-size: var(--app-prose-max);
+}
+
+.text-body-fluid {
+  font-size: var(--app-text-body);
+  line-height: 1.65;
+}
+
+.text-lead-fluid {
+  font-size: var(--app-text-lead);
+  line-height: 1.6;
+}
+
+/* Visually hidden helper that becomes visible when focused (for Skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  padding-block: 0.5rem;
+  border-radius: var(--app-radius-md);
+  border: 1px solid var(--app-accent);
+  background-color: var(--app-accent);
+  color: var(--app-accent-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Native button & link controls (flexible height, >= 44px touch on coarse pointers) */
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.5rem; /* 40px desktop */
+  padding-inline: 1rem;
+  padding-block: 0.5rem;
+  border-radius: var(--app-radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+@media (pointer: coarse) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    min-block-size: 2.75rem; /* 44px mobile touch target */
+  }
+}
+
+.btn-primary {
+  border: 1px solid var(--app-accent);
+  background-color: var(--app-accent);
+  color: var(--app-accent-ink);
+}
+
+.btn-primary:hover {
+  border-color: var(--app-accent-hover);
+  background-color: var(--app-accent-hover);
+}
+
+.btn-secondary {
+  border: 1px solid var(--app-border-strong);
+  background-color: var(--app-surface);
+  color: var(--app-ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+}
+
+.btn-ghost {
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--app-ink-secondary);
+}
+
+.btn-ghost:hover {
+  background-color: var(--app-surface-subtle);
+  color: var(--app-ink);
+}
+
+/* Subtle hover/press microinteractions */
+.link-external {
+  transition:
+    color 150ms ease-out,
+    text-decoration-color 150ms ease-out;
+}
+
+.link-external:hover,
+.link-external:focus-visible {
+  text-decoration-thickness: 1.5px;
+}
+
+/* Opt-in spatial motion only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.btn-primary, .btn-secondary, .btn-ghost) {
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out,
+      color 150ms ease-out,
+      scale 120ms ease-out;
+  }
+
+  :where(.btn-primary, .btn-secondary, .btn-ghost):not([aria-disabled='true']):active {
+    scale: 0.98;
+  }
+
+  :where(.btn-primary, .btn-secondary, .btn-ghost) svg[lucideArrowRight] {
+    transition: translate 160ms ease-out;
+  }
+
+  :where(.btn-primary, .btn-secondary, .btn-ghost):where(:hover, :focus-visible)
+    svg[lucideArrowRight] {
+    translate: 3px 0;
+  }
+
+  :where(.btn-primary, .btn-secondary, .btn-ghost) svg[lucideArrowLeft] {
+    transition: translate 160ms ease-out;
+  }
+
+  :where(.btn-primary, .btn-secondary, .btn-ghost):where(:hover, :focus-visible)
+    svg[lucideArrowLeft] {
+    translate: -3px 0;
+  }
+
+  .link-external svg[lucideArrowUpRight] {
+    transition: translate 160ms ease-out;
+  }
+
+  .link-external:where(:hover, :focus-visible) svg[lucideArrowUpRight] {
+    translate: 2px -2px;
+  }
+
+  @keyframes project-card-reveal {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .project-card-reveal {
+    animation: project-card-reveal 220ms ease-out both;
+  }
+}
+
+/* Modal scroll containment (prevents page scroll underneath without root overflow locking) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native project image lightbox (<dialog> top-layer, unscoped for @starting-style) */
+dialog.image-lightbox {
+  margin: auto;
+  padding: 0;
+  inline-size: min(64rem, 96vw);
+  max-inline-size: 96vw;
+  max-block-size: 92svh;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background-color: var(--app-surface);
+  color: var(--app-ink);
+  overflow: auto;
+}
+
+dialog.image-lightbox::backdrop {
+  background-color: rgb(10 16 29 / 0.78);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.image-lightbox {
+    transition:
+      opacity 180ms ease-out,
+      transform 180ms ease-out,
+      display 180ms allow-discrete,
+      overlay 180ms allow-discrete;
+  }
+
+  dialog.image-lightbox:not([open]) {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  @starting-style {
+    dialog.image-lightbox[open] {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+}
+
+/* Native mobile navigation drawer (<dialog> top-layer, unscoped for @starting-style) */
+dialog.mobile-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  margin: 0;
+  padding: 0;
+  inline-size: min(20rem, 88vw);
+  max-inline-size: 100vw;
+  block-size: 100svh;
+  max-block-size: 100svh;
+  border: 0;
+  border-inline-start: 1px solid var(--app-border);
+  background-color: var(--app-surface);
+  color: var(--app-ink);
+  overflow-y: auto;
+}
+
+dialog.mobile-drawer::backdrop {
+  background-color: rgb(10 16 29 / 0.62);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.mobile-drawer {
+    transition:
+      opacity 180ms ease-out,
+      transform 180ms ease-out,
+      display 180ms allow-discrete,
+      overlay 180ms allow-discrete;
+  }
+
+  dialog.mobile-drawer:not([open]) {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+
+  @starting-style {
+    dialog.mobile-drawer[open] {
+      opacity: 0;
+      transform: translateX(1rem);
+    }
+  }
+}
+
+/* Windows Forced Colors (High Contrast) support */
+@media (forced-colors: active) {
+  :root {
+    --app-hero-glow: transparent;
+    --app-illus-stroke: CanvasText;
+    --app-illus-surface: Canvas;
+    --app-illus-panel-dark: Canvas;
+    --app-illus-screen-primary: Canvas;
+    --app-illus-screen-secondary: Canvas;
+    --app-illus-code-accent: Highlight;
+    --app-illus-code-highlight: Highlight;
+    --app-illus-muted: GrayText;
+  }
+
+  :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .skip-link {
+    border: 1px solid ButtonBorder;
+  }
+
+  dialog.mobile-drawer {
+    border-inline-start: 2px solid CanvasText;
+  }
+
+  dialog.image-lightbox {
+    border: 2px solid CanvasText;
+  }
+}

@@ -1,0 +1,229 @@
+<!-- Standalone Hero (#hero): Unnumbered full-viewport introduction -->
+<section
+  id="hero"
+  tabindex="-1"
+  aria-label="Introduction"
+  class="hero-viewport flex flex-col justify-center border-b border-line py-12 sm:py-16"
+>
+  <div class="layout-container">
+    <div
+      class="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 xl:gap-12"
+    >
+      <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <p class="font-mono text-sm font-medium tracking-wide text-accent sm:text-base">
+            Hi, I'm
+          </p>
+          <h1>{{ site.brandName }}</h1>
+          <p
+            class="text-[clamp(1.375rem,1rem+1.5vw,2.5rem)] font-medium leading-snug tracking-tight text-accent"
+          >
+            {{ site.roleTitle }}
+          </p>
+        </div>
+
+        <p class="prose-measure text-lead-fluid text-ink-secondary">
+          I build secure and reliable web applications, combining modern development practices with a
+          focus on security, maintainability, and user experience.
+        </p>
+
+        <div>
+          <a
+            [routerLink]="['/']"
+            fragment="projects"
+            (click)="onProjectsCtaClick()"
+            data-hero-cta="projects"
+            class="btn-primary"
+          >
+            <span>Explore My Work</span>
+            <svg lucideArrowRight [size]="16" aria-hidden="true"></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="mx-auto w-full max-w-lg lg:max-w-none">
+        <app-hero-illustration />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 / About (#about) -->
+<section
+  #trackedSection
+  id="about"
+  tabindex="-1"
+  aria-labelledby="about-heading"
+  class="border-b border-line py-16 sm:py-20 lg:py-24"
+>
+  <div class="layout-container">
+    <div
+      data-about-group
+      class="mx-auto grid w-full max-w-[65rem] gap-y-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:items-start lg:gap-x-12 lg:gap-y-10 xl:gap-x-14"
+    >
+      <div class="lg:col-span-2">
+        <app-section-header title="About Me" headingId="about-heading" align="center" />
+      </div>
+
+      <div data-about-bio class="flex flex-col gap-7 lg:gap-8">
+        <div class="flex flex-col gap-3.5">
+          <p
+            class="prose-measure m-0 text-base leading-[1.68] text-ink-secondary sm:text-[1.0625rem]"
+          >
+            I'm a <span class="font-medium text-accent">Secure Development Engineer</span> with
+            experience developing enterprise web applications using C#, Blazor WebAssembly, and the
+            .NET ecosystem.
+          </p>
+          <p
+            class="prose-measure m-0 text-base leading-[1.68] text-ink-secondary sm:text-[1.0625rem]"
+          >
+            My work involves building responsive user interfaces, integrating REST APIs, and
+            applying secure development practices guided by the
+            <span class="font-medium text-accent">OWASP Top 10</span>, with an emphasis on
+            security, usability, and maintainability.
+          </p>
+          <p
+            class="prose-measure m-0 text-base leading-[1.68] text-ink-secondary sm:text-[1.0625rem]"
+          >
+            I'm committed to continuous learning, with a particular interest in application security,
+            backend development, and software architecture.
+          </p>
+        </div>
+
+        <div data-about-certifications class="prose-measure w-full">
+          <h3 id="about-certifications-heading" class="m-0">Certifications</h3>
+          <ul
+            class="m-0 mt-3.5 flex list-none flex-col gap-3.5 p-0"
+            aria-labelledby="about-certifications-heading"
+          >
+            @for (cert of certifications; track cert.title) {
+              <li
+                class="flex flex-col gap-0.5 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-6"
+              >
+                <div class="flex flex-col gap-0.5">
+                  @if (cert.credentialUrl && isSafeHttpsUrl(cert.credentialUrl)) {
+                    <a
+                      [href]="cert.credentialUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="link-external inline-flex w-fit items-baseline gap-1 text-base font-medium text-ink underline decoration-line-strong underline-offset-4 hover:text-accent hover:decoration-accent"
+                    >
+                      <span>{{ cert.title }}</span>
+                      <svg
+                        lucideArrowUpRight
+                        [size]="14"
+                        class="shrink-0 self-center"
+                        aria-hidden="true"
+                      ></svg>
+                      <span class="visually-hidden">(opens in a new tab)</span>
+                    </a>
+                  } @else {
+                    <p class="m-0 text-base font-medium text-ink">{{ cert.title }}</p>
+                  }
+                  <p class="m-0 text-sm text-ink-muted">{{ cert.issuer }}</p>
+                </div>
+                <span
+                  data-cert-date
+                  class="font-sans text-sm text-ink-muted tabular-nums sm:text-right"
+                >
+                  {{ cert.issued }}
+                </span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div data-about-skills class="flex flex-col gap-5">
+        <h3 id="about-tech-stack-heading" class="m-0">Technical skills</h3>
+
+        <div class="flex flex-col gap-7">
+          @for (category of techStack; track category.id) {
+            <div>
+              <h4
+                [id]="category.id"
+                class="m-0 font-sans text-[0.9375rem] font-medium text-ink"
+              >
+                {{ category.name }}
+              </h4>
+              <ul
+                class="m-0 mt-3 flex list-none flex-wrap gap-2.5 p-0"
+                [attr.aria-labelledby]="category.id"
+              >
+                @for (skill of category.skills; track skill) {
+                  <li>
+                    <app-badge tone="neutral" shape="pill" font="sans">{{ skill }}</app-badge>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 / Experience (#experience) -->
+<section
+  #trackedSection
+  id="experience"
+  tabindex="-1"
+  aria-labelledby="experience-heading"
+  class="border-b border-line py-16 sm:py-20 lg:py-24"
+>
+  <div class="layout-container">
+    <div
+      data-experience-group
+      class="mx-auto flex w-full max-w-[50.5rem] flex-col gap-8 lg:gap-10"
+    >
+      <app-section-header title="Work Experience" headingId="experience-heading" align="center" />
+      <app-experience-timeline [entries]="workExperience" />
+    </div>
+  </div>
+</section>
+
+<!-- 03 / Projects (#projects) -->
+<section
+  #trackedSection
+  id="projects"
+  tabindex="-1"
+  aria-labelledby="projects-heading"
+  class="deferred-section border-b border-line py-16 sm:py-20 lg:py-24"
+>
+  <div class="layout-container">
+    <div data-projects-group class="flex flex-col gap-8 lg:gap-10">
+      <app-section-header title="Projects" headingId="projects-heading" align="center" />
+
+      @defer (on viewport) {
+        <app-projects-showcase [projects]="projects" />
+      } @placeholder (minimum 150ms) {
+        <div
+          data-projects-placeholder
+          aria-hidden="true"
+          class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
+        >
+          <div class="h-[28rem] rounded-lg border border-line bg-surface-subtle/60"></div>
+          <div class="h-[28rem] rounded-lg border border-line bg-surface-subtle/60"></div>
+          <div class="h-[28rem] rounded-lg border border-line bg-surface-subtle/60"></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 04 / Contact (#contact) -->
+<section
+  #trackedSection
+  id="contact"
+  tabindex="-1"
+  aria-labelledby="contact-heading"
+  class="py-16 sm:py-24 lg:py-28"
+>
+  <div class="layout-container">
+    <div data-contact-group class="mx-auto flex w-full max-w-[44rem] flex-col gap-8 lg:gap-10">
+      <app-section-header title="Contact" headingId="contact-heading" align="center" />
+      <app-contact-section />
+    </div>
+  </div>
+</section>

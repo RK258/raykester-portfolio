@@ -1,26 +1,31 @@
 # raykester-portfolio
 
-Personal portfolio website for a Secure Development Engineer, built with Angular 22 Static Site Generation (SSG).
+Personal portfolio website for a Secure Development Engineer, built with Angular 22 Static Site Generation (SSG) using a single-page scrolling homepage and an accessible 404 fallback route.
 
 ## Technology Stack
 
 - **Framework:** Angular 22 (standalone, zoneless, Signals, Angular Router, `@angular/ssr` static prerendering)
 - **Language:** TypeScript 6.0 (strict mode and strict template checking)
-- **Runtime:** Node.js 24 LTS and npm
-- **Styling & Icons:** Tailwind CSS 4 (`@tailwindcss/postcss`) and `@lucide/angular`
-- **Testing:** Vitest (`@angular/build:unit-test`) and Playwright Test (`@playwright/test`)
+- **Runtime:** Node.js `^24.15.0` LTS and npm
+- **Styling & Icons:** Tailwind CSS 4 (`@tailwindcss/postcss`), system serif/sans/mono stacks, and `@lucide/angular`
+- **Testing:** Vitest (`@angular/build:unit-test`) for unit/component tests; interactive browser verification via Antigravity browser automation
 - **Hosting:** Vercel static output (`dist/raykester-portfolio/browser`), configurable base URL starting at `https://raykester.vercel.app`
+
+## Route & Feature Architecture
+
+- `/` (`features/home/`) — Continuously scrollable single-page portfolio in order: standalone unnumbered Hero (`#hero`, `min-block-size: calc(100svh - 4rem)`) → `01 / About` (`#about`) → `02 / Experience` (`#experience`, `features/experience/`) → `03 / Projects` (`#projects`, `features/projects/`, viewport-deferred 1/2/3-column CSS Subgrid showcase with expandable `+N` skill pills and native `<dialog>` image lightbox) → `04 / Contact` (`#contact`, `features/contact/`, visible `mailto:` + Copy Email live-region button + GitHub/LinkedIn/Resume links), navigated via a static non-persistent top header, a single-band footer, and a scroll-revealed responsive `↑ Top` button.
+- `/**` (`features/not-found/`) — Accessible 404 Not Found view (`noindex, nofollow`).
+- Static SEO & security endpoints: `/robots.txt`, `/sitemap.xml`, `/.well-known/security.txt`, and `/resume/ray-kester-resume.pdf`.
 
 ## Prerequisites
 
-- Node.js `24.x` LTS (`>= 24.15.0`) and bundled `npm`
+- Node.js `^24.15.0` LTS and bundled `npm`
 - Git
 
 ## Setup
 
 ```bash
 npm ci
-npx playwright install chromium
 ```
 
 ## Scripts
@@ -32,8 +37,10 @@ npx playwright install chromium
 | `npm run typecheck` | Run TypeScript type checking across app and spec configs |
 | `npm run test` | Run Vitest unit tests in watch mode |
 | `npm run test:ci` | Run Vitest unit tests once (CI mode) |
-| `npm run test:e2e` | Run Playwright end-to-end tests |
 
-## Project Status
+## Roadmap Status
 
-Phase 1 (Workspace Initialization and Tooling) is complete. Design system, pages, content modules, security headers, CI workflow, and Vercel deployment are scheduled for Phases 2–4.
+- **Phase 1 (Complete):** Workspace initialization, strict TypeScript/SSG config, Vitest, and initial local commit.
+- **Phase 2 (Complete):** Design tokens, Light/Dark/System themes, system typography, static top header (`RK.`, `01–04`, Resume PDF), mobile `<dialog>` drawer, scrollspy, floating `↑ Top` button, and responsive accessibility/reflow verification (`320px`–`1440px`).
+- **Phase 3 (Complete — Awaiting Final Project & Resume Assets):** Typed content modules (`features/experience/`, `features/projects/`, `features/contact/`), verified About Me / Work Experience / Contact details, synthetic project placeholders, SEO meta/canonical/Open Graph/JSON-LD structured data, `robots.txt`, `sitemap.xml`, and `/.well-known/security.txt`.
+- **Phase 4 (Planned):** Static-compatible security headers in `vercel.json`, GitHub Actions CI pipeline, OWASP ASVS 5.0.0 frontend security review, and Vercel deployment verification.

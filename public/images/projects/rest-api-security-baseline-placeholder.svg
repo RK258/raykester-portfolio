@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <rect width="800" height="500" rx="12" fill="#0f172a" />
+  <rect x="24" y="24" width="752" height="452" rx="10" fill="#111a2e" stroke="#24324d" stroke-width="2" />
+  <rect x="588" y="42" width="164" height="22" rx="11" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1" />
+  <text x="670" y="57" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10" font-weight="600">PLACEHOLDER PREVIEW</text>
+  <rect x="56" y="130" width="180" height="140" rx="8" fill="#0a101d" stroke="#24324d" stroke-width="1.5" />
+  <rect x="76" y="156" width="84" height="12" rx="3" fill="#60a5fa" />
+  <rect x="76" y="182" width="140" height="10" rx="3" fill="#334155" />
+  <rect x="76" y="202" width="120" height="10" rx="3" fill="#334155" />
+  <rect x="76" y="222" width="96" height="10" rx="3" fill="#334155" />
+  <path d="M236 200 H306" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="6 4" />
+  <rect x="306" y="110" width="188" height="180" rx="10" fill="#13264a" stroke="#60a5fa" stroke-width="2" />
+  <circle cx="400" cy="166" r="26" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2" />
+  <rect x="344" y="212" width="112" height="12" rx="4" fill="#cbd5e1" />
+  <rect x="334" y="236" width="132" height="10" rx="3" fill="#93c5fd" opacity="0.8" />
+  <rect x="356" y="256" width="88" height="10" rx="3" fill="#60a5fa" opacity="0.7" />
+  <path d="M494 200 H564" stroke="#60a5fa" stroke-width="2.5" stroke-dasharray="6 4" />
+  <rect x="564" y="130" width="180" height="140" rx="8" fill="#0a101d" stroke="#24324d" stroke-width="1.5" />
+  <rect x="584" y="156" width="96" height="12" rx="3" fill="#93c5fd" />
+  <rect x="584" y="182" width="140" height="10" rx="3" fill="#334155" />
+  <rect x="584" y="202" width="116" height="10" rx="3" fill="#334155" />
+  <rect x="584" y="222" width="128" height="10" rx="3" fill="#334155" />
+  <rect x="56" y="324" width="688" height="116" rx="8" fill="#0a101d" stroke="#24324d" stroke-width="1.5" />
+  <rect x="80" y="348" width="160" height="12" rx="3" fill="#60a5fa" />
+  <rect x="80" y="374" width="520" height="10" rx="3" fill="#334155" />
+  <rect x="80" y="396" width="440" height="10" rx="3" fill="#334155" />
+</svg>

@@ -1,0 +1,144 @@
+<header class="border-b border-line bg-canvas">
+  <a href="#main-content" class="skip-link visually-hidden" (click)="focusMainContent()">
+    Skip to main content
+  </a>
+
+  <div class="layout-full flex min-h-16 items-center justify-between gap-4 py-2">
+    <a
+      [routerLink]="['/']"
+      (click)="onHomeClick()"
+      class="group inline-flex min-h-11 items-center font-display text-2xl font-semibold tracking-tight text-ink no-underline transition-colors hover:text-accent"
+      aria-label="Ray Kester — Home"
+    >
+      <span>RK</span><span class="text-accent">.</span>
+    </a>
+
+    <div class="hidden items-center gap-5 md:flex">
+      <nav aria-label="Primary">
+        <ul class="m-0 flex list-none items-center gap-1 p-0">
+          @for (item of site.navigation; track item.fragment) {
+            <li>
+              <a
+                [routerLink]="['/']"
+                [fragment]="item.fragment"
+                [attr.aria-current]="activeSection.ariaCurrentFor(item.fragment)"
+                (click)="onSectionLinkClick(item.fragment)"
+                class="group flex min-h-10 items-baseline gap-1.5 rounded-sm px-2.5 py-2.5 text-sm font-medium text-ink-secondary no-underline"
+              >
+                <span class="font-mono text-xs text-accent tabular-nums" aria-hidden="true"
+                  >{{ item.number }}.</span
+                >
+                <span class="transition-colors duration-150 group-hover:text-accent">{{
+                  item.label
+                }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <a
+        [href]="site.resumeUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-resume-link="header"
+        class="link-external inline-flex min-h-9 items-center gap-1.5 rounded-md border border-accent/70 bg-transparent px-3.5 py-2 text-sm font-medium text-accent no-underline transition-colors hover:border-accent hover:bg-accent-subtle hover:text-accent-hover"
+      >
+        <span>Resume</span>
+        <svg lucideArrowUpRight [size]="14" aria-hidden="true"></svg>
+        <span class="visually-hidden">(PDF, opens in a new tab)</span>
+      </a>
+
+      <app-theme-switcher mode="compact" />
+    </div>
+
+    <div class="flex items-center md:hidden">
+      <button
+        #menuTrigger
+        type="button"
+        (click)="openMenu()"
+        aria-label="Open navigation menu"
+        [attr.aria-expanded]="isMenuOpen()"
+        aria-controls="mobile-nav-drawer"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-line bg-surface text-ink transition-colors hover:border-line-strong"
+      >
+        <svg lucideMenu [size]="20" aria-hidden="true"></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog
+  #mobileDrawer
+  id="mobile-nav-drawer"
+  [attr.closedby]="'any'"
+  aria-label="Navigation menu"
+  class="mobile-drawer"
+  (pointerdown)="onDrawerPointerDown($event)"
+  (pointerup)="onDrawerPointerUp($event)"
+  (close)="onDrawerClosed()"
+>
+  <div class="flex min-h-full flex-col justify-between p-5">
+    <div>
+      <div class="flex items-center justify-between gap-3 border-b border-line pb-4">
+        <span class="font-mono text-xs font-medium tracking-wider text-ink-muted uppercase">
+          Navigation
+        </span>
+        <button
+          type="button"
+          autofocus
+          (click)="closeMenu()"
+          aria-label="Close navigation menu"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-line bg-canvas text-ink transition-colors hover:border-line-strong"
+        >
+          <svg lucideX [size]="20" aria-hidden="true"></svg>
+        </button>
+      </div>
+
+      <nav aria-label="Mobile" class="mt-4">
+        <ul class="m-0 flex list-none flex-col gap-1 p-0">
+          @for (item of site.navigation; track item.fragment) {
+            <li>
+              <a
+                [routerLink]="['/']"
+                [fragment]="item.fragment"
+                [attr.aria-current]="activeSection.ariaCurrentFor(item.fragment)"
+                (click)="onMobileSectionClick(item.fragment)"
+                class="group flex min-h-11 items-baseline gap-2 rounded-sm px-3 py-2.5 text-base font-medium text-ink-secondary no-underline"
+              >
+                <span class="font-mono text-xs text-accent tabular-nums" aria-hidden="true"
+                  >{{ item.number }}.</span
+                >
+                <span class="transition-colors duration-150 group-hover:text-accent">{{
+                  item.label
+                }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+
+        <div class="mt-3 border-t border-line pt-3">
+          <a
+            [href]="site.resumeUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-resume-link="mobile"
+            (click)="closeMenu(false)"
+            class="link-external flex min-h-11 items-center justify-between rounded-sm px-3 py-2.5 text-base font-medium text-ink no-underline transition-colors duration-150 hover:text-accent"
+          >
+            <span>Resume (PDF)</span>
+            <svg lucideArrowUpRight [size]="16" aria-hidden="true"></svg>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="mt-8 border-t border-line pt-5">
+      <p class="mb-2.5 font-mono text-xs font-medium tracking-wider text-ink-muted uppercase">
+        Appearance
+      </p>
+      <app-theme-switcher mode="labeled" />
+    </div>
+  </div>
+</dialog>
