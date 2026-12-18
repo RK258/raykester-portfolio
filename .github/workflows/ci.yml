@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests (Vitest)
+        run: npm run test:ci
+
+      - name: Production static SSG build
+        run: npm run build
+
+      - name: Verify strict-CSP static output and SEO/security endpoints
+        run: |
+          node << 'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const outDir = path.join('dist', 'raykester-portfolio', 'browser');
+          for (const rel of ['index.html', 'robots.txt', 'sitemap.xml', '.well-known/security.txt']) {
+            const p = path.join(outDir, rel);
+            if (!fs.existsSync(p) || fs.statSync(p).size === 0) {
+              throw new Error('Missing or empty build artifact: ' + p);
+            }
+          }
+          const html = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+          if (/<style\b/i.test(html)) throw new Error('Unexpected inline <style> tag in index.html');
+          if (/<base\b/i.test(html)) throw new Error('Unexpected <base> tag in index.html (breaks base-uri none)');
+          const scripts = [...html.matchAll(/<script\b([^>]*)>/gi)];
+          for (const [, attrs] of scripts) {
+            const hasSrc = /\bsrc\s*=/i.test(attrs);
+            const isJson = /\btype\s*=\s*['"]application\/(ld\+)?json['"]/i.test(attrs);
+            if (!hasSrc && !isJson) {
+              throw new Error('Executable inline <script> detected in index.html: <script' + attrs + '>');
+            }
+          }
+          console.log('Verified strict-CSP output (' + scripts.length + ' safe script tags, 0 inline style/base tags).');
+          EOF
+
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=high

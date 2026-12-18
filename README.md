@@ -17,6 +17,11 @@ Personal portfolio website for a Secure Development Engineer, built with Angular
 - `/**` (`features/not-found/`) — Accessible 404 Not Found view (`noindex, nofollow`).
 - Static SEO & security endpoints: `/robots.txt`, `/sitemap.xml`, `/.well-known/security.txt`, and `/resume/ray-kester-resume.pdf`.
 
+## Documentation
+
+- [Architecture & Best Practices](./docs/ARCHITECTURE-AND-BEST-PRACTICES.md) — Phased implementation record (Phases 1–4) and evidence-based UI/UX, WCAG 2.2 AA, performance, and OWASP ASVS 5.0.0 practices with source references.
+- [Repository Agent Guidelines](./AGENTS.md) — Stack constraints, conventions, and verification commands.
+
 ## Prerequisites
 
 - Node.js `^24.15.0` LTS and bundled `npm`
@@ -43,4 +48,4 @@ npm ci
 - **Phase 1 (Complete):** Workspace initialization, strict TypeScript/SSG config, Vitest, and initial local commit.
 - **Phase 2 (Complete):** Design tokens, Light/Dark/System themes, system typography, static top header (`RK.`, `01–04`, Resume PDF), mobile `<dialog>` drawer, scrollspy, floating `↑ Top` button, and responsive accessibility/reflow verification (`320px`–`1440px`).
 - **Phase 3 (Complete — Awaiting Final Project & Resume Assets):** Typed content modules (`features/experience/`, `features/projects/`, `features/contact/`), verified About Me / Work Experience / Contact details, synthetic project placeholders, SEO meta/canonical/Open Graph/JSON-LD structured data, `robots.txt`, `sitemap.xml`, and `/.well-known/security.txt`.
-- **Phase 4 (Planned):** Static-compatible security headers in `vercel.json`, GitHub Actions CI pipeline, OWASP ASVS 5.0.0 frontend security review, and Vercel deployment verification.
+- **Phase 4 (Complete Locally — Ready for GitHub Push & Vercel Deploy):** Static-compatible strict-CSP configuration (`APP_BASE_HREF`, `withNoIncrementalHydration()`, `inlineCritical: false`), `vercel.json` HTTP security headers, least-privilege GitHub Actions CI pipeline (`.github/workflows/ci.yml`), and OWASP ASVS 5.0.0 frontend security review.
