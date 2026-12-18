@@ -1,5 +1,5 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { LucideArrowUpRight, LucideZoomIn } from '@lucide/angular';
+import { LucideArrowUpRight, LucideLock, LucideZoomIn } from '@lucide/angular';
 import { isSafeHttpsUrl } from '../../core/config/site.config';
 import { Badge } from '../../shared/ui/badge';
 import { GithubIcon } from '../../shared/ui/github-icon';
@@ -8,7 +8,7 @@ import { PortfolioProject } from './projects.data';
 @Component({
   selector: 'app-project-card',
   host: { class: 'grid row-span-4 grid-rows-subgrid gap-y-0' },
-  imports: [Badge, GithubIcon, LucideArrowUpRight, LucideZoomIn],
+  imports: [Badge, GithubIcon, LucideArrowUpRight, LucideLock, LucideZoomIn],
   template: `
     <article
       [attr.data-project-slug]="project().slug"
@@ -156,6 +156,19 @@ import { PortfolioProject } from './projects.data';
               aria-hidden="true"
             ></svg>
           </a>
+        </div>
+      } @else if (project().footerNote; as note) {
+        <div
+          data-project-footer
+          class="flex items-center border-t border-line px-5 py-3.5 sm:px-6"
+        >
+          <span
+            data-project-footer-note
+            class="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-ink-muted"
+          >
+            <svg lucideLock [size]="15" class="shrink-0 opacity-80" aria-hidden="true"></svg>
+            <span>{{ note }}</span>
+          </span>
         </div>
       } @else if (project().isPlaceholder) {
         <div

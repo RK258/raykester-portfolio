@@ -46,7 +46,13 @@ import { PortfolioProject } from './projects.data';
         </div>
       }
 
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div
+        [class]="
+          isCompactGrid()
+            ? 'mx-auto grid w-full max-w-[54rem] grid-cols-1 gap-6 md:grid-cols-2'
+            : 'grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3'
+        "
+      >
         @for (project of visibleProjects(); track project.slug) {
           <app-project-card [project]="project" (previewImage)="openImagePreview($event)" />
         }
@@ -140,6 +146,8 @@ export class ProjectsShowcase {
   protected readonly activePreviewProject = signal<PortfolioProject | null>(null);
 
   private pressedOutsideLightbox = false;
+
+  protected readonly isCompactGrid = computed(() => this.projects().length <= 2);
 
   private readonly categories = computed(() =>
     Array.from(new Set(this.projects().map((project) => project.category))),

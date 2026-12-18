@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <rect width="800" height="500" rx="12" fill="#0f172a" />
+  <rect x="24" y="24" width="752" height="452" rx="10" fill="#111a2e" stroke="#24324d" stroke-width="2" />
+  <rect x="24" y="24" width="752" height="48" rx="10" fill="#17233d" />
+  <circle cx="52" cy="48" r="6" fill="#334155" />
+  <circle cx="72" cy="48" r="6" fill="#334155" />
+  <circle cx="92" cy="48" r="6" fill="#60a5fa" />
+  <text x="120" y="52" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12" font-weight="600">IHRMIS · ENTERPRISE ARCHITECTURE</text>
+  <rect x="564" y="37" width="188" height="22" rx="11" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1" />
+  <text x="658" y="52" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10" font-weight="600">ARCHITECTURE OVERVIEW · NDA</text>
+
+  <!-- Tier 1: Presentation -->
+  <rect x="48" y="90" width="204" height="236" rx="8" fill="#0a101d" stroke="#24324d" stroke-width="1.5" />
+  <rect x="64" y="106" width="108" height="20" rx="4" fill="#13264a" />
+  <text x="118" y="120" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="10" font-weight="600">CLIENT UI TIER</text>
+  <text x="64" y="150" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Blazor WASM</text>
+  <text x="64" y="170" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">+ MudBlazor</text>
+  <rect x="64" y="194" width="172" height="28" rx="5" fill="#111a2e" stroke="#24324d" stroke-width="1" />
+  <text x="76" y="212" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Reusable Forms &amp; Tables</text>
+  <rect x="64" y="230" width="172" height="28" rx="5" fill="#111a2e" stroke="#24324d" stroke-width="1" />
+  <text x="76" y="248" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Multi-Stage HR Workflows</text>
+  <rect x="64" y="266" width="172" height="28" rx="5" fill="#111a2e" stroke="#24324d" stroke-width="1" />
+  <text x="76" y="284" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Client Validation &amp; Tracking</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="256" y1="208" x2="290" y2="208" stroke="#60a5fa" stroke-width="2" />
+  <polygon points="290,203 300,208 290,213" fill="#60a5fa" />
+
+  <!-- Tier 2: API & Security -->
+  <rect x="302" y="90" width="204" height="236" rx="8" fill="#0a101d" stroke="#2563eb" stroke-width="1.5" />
+  <rect x="318" y="106" width="114" height="20" rx="4" fill="#1e3a8a" />
+  <text x="375" y="120" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10" font-weight="600">API &amp; SECURITY</text>
+  <text x="318" y="150" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="15" font-weight="600">ASP.NET Core API</text>
+  <text x="318" y="170" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">RBAC &amp; Validation</text>
+  <rect x="318" y="194" width="172" height="28" rx="5" fill="#111a2e" stroke="#24324d" stroke-width="1" />
+  <text x="330" y="212" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Role-Based Access Control</text>
+  <rect x="318" y="230" width="172" height="28" rx="5" fill="#111a2e" stroke="#24324d" stroke-width="1" />
+  <text x="330" y="248" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Server-Side Validation</text>
+  <rect x="318" y="266" width="172" height="28" rx="5" fill="#111a2e" stroke="#24324d" stroke-width="1" />
+  <text x="330" y="284" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">SAST / DAST Hardened</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="510" y1="208" x2="544" y2="208" stroke="#60a5fa" stroke-width="2" />
+  <polygon points="544,203 554,208 544,213" fill="#60a5fa" />
+
+  <!-- Tier 3: Data & Audit -->
+  <rect x="556" y="90" width="196" height="236" rx="8" fill="#0a101d" stroke="#24324d" stroke-width="1.5" />
+  <rect x="572" y="106" width="104" height="20" rx="4" fill="#13264a" />
+  <text x="624" y="120" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="10" font-weight="600">DATA &amp; AUDIT</text>
+  <text x="572" y="150" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="15" font-weight="600">EF Core + SQL</text>
+  <text x="572" y="170" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12">Microsoft SQL Server</text>
+  <rect x="572" y="194" width="164" height="28" rx="5" fill="#111a2e" stroke="#24324d" stroke-width="1" />
+  <text x="584" y="212" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">1,000+ Personnel Records</text>
+  <rect x="572" y="230" width="164" height="28" rx="5" fill="#111a2e" stroke="#24324d" stroke-width="1" />
+  <text x="584" y="248" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Audit-Ready Handling</text>
+  <rect x="572" y="266" width="164" height="28" rx="5" fill="#111a2e" stroke="#24324d" stroke-width="1" />
+  <text x="584" y="284" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">Multi-Office Queries</text>
+
+  <!-- Bottom Verified Scope Strip (raised to y=344..404 so y=404..500 stays clear for the zoom badge) -->
+  <rect x="48" y="344" width="224" height="60" rx="8" fill="#0a101d" stroke="#24324d" stroke-width="1.5" />
+  <text x="68" y="366" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="10" font-weight="600">RECORDS</text>
+  <text x="68" y="388" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">1,000+ Personnel</text>
+
+  <rect x="288" y="344" width="224" height="60" rx="8" fill="#0a101d" stroke="#24324d" stroke-width="1.5" />
+  <text x="308" y="366" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="10" font-weight="600">SCOPE</text>
+  <text x="308" y="388" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Multi-Office HR Workflows</text>
+
+  <rect x="528" y="344" width="224" height="60" rx="8" fill="#0a101d" stroke="#24324d" stroke-width="1.5" />
+  <text x="548" y="366" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="10" font-weight="600">ASSURANCE</text>
+  <text x="548" y="388" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="13" font-weight="600">OWASP Top 10 · SAST/DAST</text>
+</svg>

@@ -9,7 +9,7 @@ describe('ProjectsShowcase & ProjectCard', () => {
     }).compileComponents();
   });
 
-  it('renders a responsive 1/2/3-column grid, expands +N skills via accessible button, and omits invalid aria-disabled on placeholder GitHub', async () => {
+  it('renders a centered 2-column grid for 2 real projects (auto-expanding to 3 columns at 3+), expands +N skills, and renders lock note or live links', async () => {
     const fixture = TestBed.createComponent(ProjectsShowcase);
     fixture.componentRef.setInput('projects', PORTFOLIO_PROJECTS);
     await fixture.whenStable();
@@ -20,17 +20,17 @@ describe('ProjectsShowcase & ProjectCard', () => {
     const grid = el.querySelector('.grid');
     expect(grid?.className).toContain('grid-cols-1');
     expect(grid?.className).toContain('md:grid-cols-2');
-    expect(grid?.className).toContain('xl:grid-cols-3');
+    expect(grid?.className).not.toContain('xl:grid-cols-3');
 
     const cards = Array.from(el.querySelectorAll('article'));
-    expect(cards).toHaveLength(3);
+    expect(cards).toHaveLength(2);
     for (const card of cards) {
       expect(card.className).not.toContain('motion-lift');
       expect(card.textContent).not.toContain('Featured');
     }
 
     const images = Array.from(el.querySelectorAll<HTMLImageElement>('article img'));
-    expect(images).toHaveLength(3);
+    expect(images).toHaveLength(2);
     for (const img of images) {
       expect(img.getAttribute('loading')).toBe('lazy');
       expect(img.getAttribute('decoding')).toBe('async');
@@ -40,8 +40,10 @@ describe('ProjectsShowcase & ProjectCard', () => {
     }
 
     expect(el.querySelectorAll('[data-project-case-study]')).toHaveLength(0);
+    expect(el.querySelectorAll('[data-project-url-placeholder]')).toHaveLength(0);
+    expect(el.querySelectorAll('[data-project-repo-placeholder]')).toHaveLength(0);
 
-    // Card 0 has 5 technologies -> 4 visible badges + 1 accessible "+1" toggle button
+    // Card 0 (IHRMIS): 6 technologies -> 4 badges + "+2" toggle, plain h3 title, lock footerNote
     const card0TechList = cards[0].querySelector('ul[aria-label="Technologies used"]')!;
     expect(card0TechList.querySelectorAll('li')).toHaveLength(5);
     expect(card0TechList.querySelectorAll('app-badge')).toHaveLength(4);
@@ -55,14 +57,14 @@ describe('ProjectsShowcase & ProjectCard', () => {
     expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
     expect(toggleBtn.getAttribute('aria-label')).toBeNull();
     expect(toggleBtn.textContent?.replace(/\s+/g, ' ').trim()).toBe(
-      '+1 more technology: SQL Server',
+      '+2 more technologies: EF Core, SQL Server',
     );
 
-    // Expanding shows SQL Server inline and updates aria-expanded
+    // Expanding shows EF Core & SQL Server inline and updates aria-expanded
     toggleBtn.click();
     await fixture.whenStable();
-    expect(card0TechList.querySelectorAll('li')).toHaveLength(6);
-    expect(card0TechList.querySelectorAll('app-badge')).toHaveLength(5);
+    expect(card0TechList.querySelectorAll('li')).toHaveLength(7);
+    expect(card0TechList.querySelectorAll('app-badge')).toHaveLength(6);
     expect(
       Array.from(card0TechList.querySelectorAll('app-badge')).some((badge) =>
         badge.textContent?.includes('SQL Server'),
@@ -71,44 +73,32 @@ describe('ProjectsShowcase & ProjectCard', () => {
     expect(toggleBtn.getAttribute('aria-expanded')).toBe('true');
     expect(toggleBtn.textContent?.replace(/\s+/g, ' ').trim()).toBe('Show less technologies');
 
-    // Collapsing returns to 4 + "+1"
+    // Collapsing returns to 4 + "+2"
     toggleBtn.click();
     await fixture.whenStable();
     expect(card0TechList.querySelectorAll('li')).toHaveLength(5);
     expect(card0TechList.querySelectorAll('app-badge')).toHaveLength(4);
     expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
 
-    // Cards 1 & 2 have 4 technologies -> 4 visible badges, no toggle button
-    expect(cards[1].querySelectorAll('ul[aria-label="Technologies used"] li')).toHaveLength(4);
-    expect(cards[1].querySelector('[data-project-tech-toggle]')).toBeNull();
-    expect(cards[2].querySelectorAll('ul[aria-label="Technologies used"] li')).toHaveLength(4);
-    expect(cards[2].querySelector('[data-project-tech-toggle]')).toBeNull();
+    expect(cards[0].querySelector('h3 a[data-project-url]')).toBeNull();
+    expect(cards[0].querySelector('h3')?.textContent?.trim()).toBe(PORTFOLIO_PROJECTS[0].title);
+    expect(cards[0].querySelector('[data-project-footer-note]')?.textContent?.trim()).toBe(
+      'Private enterprise system',
+    );
 
-    const projectLinks = el.querySelectorAll<HTMLAnchorElement>('h3 a[data-project-url]');
-    expect(projectLinks).toHaveLength(3);
-    for (const link of Array.from(projectLinks)) {
-      expect(link.getAttribute('href')).toMatch(/^https:\/\/example\.com\/projects\//);
-      expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
-      expect(link.className).toContain('text-accent');
-      expect(link.className).toContain('underline');
-      expect(link.querySelector('svg[aria-hidden="true"]')).toBeTruthy();
-    }
+    // Card 1 (Portfolio): plain h3 title (no circular self-link), GitHub repo link, and +2 toggle
+    expect(cards[1].querySelector('h3 a[data-project-url]')).toBeNull();
+    expect(cards[1].querySelector('h3')?.textContent?.trim()).toBe(PORTFOLIO_PROJECTS[1].title);
 
-    const repoLinks = el.querySelectorAll<HTMLAnchorElement>('a[data-project-repo]');
-    expect(repoLinks).toHaveLength(3);
-    for (const link of Array.from(repoLinks)) {
-      expect(link.getAttribute('href')).toMatch(/^https:\/\/example\.com\/repos\//);
-      expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
-      expect(link.getAttribute('aria-label')).toMatch(/^GitHub /);
-      expect(link.querySelector('app-github-icon svg')).toBeTruthy();
-      expect(link.querySelector('svg[lucideArrowUpRight]')).toBeTruthy();
-      expect(link.textContent).toContain('GitHub');
-    }
-
-    expect(el.querySelectorAll('[data-project-url-placeholder]')).toHaveLength(0);
-    expect(el.querySelectorAll('[data-project-repo-placeholder]')).toHaveLength(0);
+    const repoLink = cards[1].querySelector<HTMLAnchorElement>('a[data-project-repo]')!;
+    expect(repoLink.getAttribute('href')).toBe('https://github.com/RK258/raykester-portfolio');
+    expect(repoLink.getAttribute('target')).toBe('_blank');
+    expect(repoLink.getAttribute('rel')).toBe('noopener noreferrer');
+    expect(repoLink.getAttribute('aria-label')).toMatch(/^GitHub /);
+    expect(repoLink.querySelector('app-github-icon svg')).toBeTruthy();
+    expect(repoLink.querySelector('svg[lucideArrowUpRight]')).toBeTruthy();
+    expect(repoLink.textContent).toContain('GitHub');
+    expect(cards[1].querySelector('[data-project-tech-toggle]')).toBeTruthy();
   });
 
   it('opens the native dialog lightbox when a project image is clicked and clears state on close', async () => {
